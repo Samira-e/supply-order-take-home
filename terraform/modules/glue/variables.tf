@@ -25,3 +25,7 @@ variable "glue_role_arn" {
   description = "IAM role that the crawler and job use (from the IAM module)"
   type        = string
 }
+variable "log_group_name" {
+  description = "CloudWatch log group for the job's logs"
+  type = string
+}

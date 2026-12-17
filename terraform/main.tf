@@ -41,6 +41,7 @@ module "glue" {
   raw_bucket_name = module.raw_bucket.bucket_name
   staging_bucket_name = module.staging_bucket.bucket_name
   glue_role_arn = module.iam.glue_role_arn
+  log_group_name = module.cloudwatch.log_group_name
 }
 # --------- Querying -> Athena for raw and stagig---------
 
@@ -66,4 +67,11 @@ module "iam" {
   curated_bucket_arn = module.curated_bucket.bucket_arn
   athena_results_bucket_arn = module.athena_results_bucket.bucket_arn
   athena_workgroup_name = module.athena.workgroup_name
+}
+# ---------- Monitoring --> CloudWatch logs and alarm --------------------
+
+module "cloudwatch" {
+  source = "./modules/cloudwatch"
+  name_prefix = local.name_prefix
+  glue_job_name = module.glue.job_name
 }

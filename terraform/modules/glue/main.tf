@@ -6,12 +6,12 @@ modules/glue/main.tf
         3. Job: reads the raw data and writes it to staging
 */
 
-# 1. Catalog database (Glue and Athena names can't contain "-")
+# --------------1. Catalog database (Glue and Athena names can't contain "-")--------
 resource "aws_glue_catalog_database" "raw" {
   name = replace("${var.name_prefix}_raw", "-", "_")
 }
 
-# 2. Crawler
+# ------------------------------2. Crawler-------------------------
 resource "aws_glue_crawler" "raw" {
   name          = "${var.name_prefix}-raw-crawler"
   role          = var.glue_role_arn
@@ -22,7 +22,7 @@ resource "aws_glue_crawler" "raw" {
   }
 }
 
-# 3. Job
+# -----------------------3. Job----------------------------------
 resource "aws_glue_job" "raw_to_staging" {
   name              = "${var.name_prefix}-raw-to-staging"
   role_arn          = var.glue_role_arn
@@ -34,8 +34,11 @@ resource "aws_glue_job" "raw_to_staging" {
     script_location = "s3://${var.raw_bucket_name}/scripts/raw_to_staging.py"
   }
 
-  default_arguments = {
+    default_arguments = {
     "--source_path" = "s3://${var.raw_bucket_name}/data/"
     "--target_path" = "s3://${var.staging_bucket_name}/"
+    "--enable-metrics" = "true"
+    "--enable-continuous-cloudwatch-log" = "true"
+    "--continuous-log-logGroup"  = var.log_group_name
   }
 }
