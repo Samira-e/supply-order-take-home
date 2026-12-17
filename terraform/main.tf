@@ -36,42 +36,42 @@ module "athena_results_bucket" {
 # -------- Processing --> glue catalog, crawler and job ----------
 
 module "glue" {
-  source = "./modules/glue"
-  name_prefix = local.name_prefix
-  raw_bucket_name = module.raw_bucket.bucket_name
+  source              = "./modules/glue"
+  name_prefix         = local.name_prefix
+  raw_bucket_name     = module.raw_bucket.bucket_name
   staging_bucket_name = module.staging_bucket.bucket_name
-  glue_role_arn = module.iam.glue_role_arn
-  log_group_name = module.cloudwatch.log_group_name
+  glue_role_arn       = module.iam.glue_role_arn
+  log_group_name      = module.cloudwatch.log_group_name
 }
 # --------- Querying -> Athena for raw and stagig---------
 
 module "athena" {
-  source = "./modules/athena"
-  name_prefix  = local.name_prefix
+  source              = "./modules/athena"
+  name_prefix         = local.name_prefix
   results_bucket_name = module.athena_results_bucket.bucket_name
 }
 
 # ---------- Serving: Redshift Serverless for curated ----------
 
 module "redshift" {
-  source = "./modules/redshift"
-  name_prefix = local.name_prefix
+  source            = "./modules/redshift"
+  name_prefix       = local.name_prefix
   redshift_role_arn = module.iam.redshift_role_arn
 }
 # ---------- Access--> IAM roles and policies ----------------------------
 module "iam" {
-  source = "./modules/iam"
-  name_prefix = local.name_prefix
-  raw_bucket_arn = module.raw_bucket.bucket_arn
-  staging_bucket_arn = module.staging_bucket.bucket_arn
-  curated_bucket_arn = module.curated_bucket.bucket_arn
+  source                    = "./modules/iam"
+  name_prefix               = local.name_prefix
+  raw_bucket_arn            = module.raw_bucket.bucket_arn
+  staging_bucket_arn        = module.staging_bucket.bucket_arn
+  curated_bucket_arn        = module.curated_bucket.bucket_arn
   athena_results_bucket_arn = module.athena_results_bucket.bucket_arn
-  athena_workgroup_name = module.athena.workgroup_name
+  athena_workgroup_name     = module.athena.workgroup_name
 }
 # ---------- Monitoring --> CloudWatch logs and alarm --------------------
 
 module "cloudwatch" {
-  source = "./modules/cloudwatch"
-  name_prefix = local.name_prefix
+  source        = "./modules/cloudwatch"
+  name_prefix   = local.name_prefix
   glue_job_name = module.glue.job_name
 }

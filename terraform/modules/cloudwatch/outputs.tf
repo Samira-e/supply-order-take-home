@@ -6,5 +6,5 @@ modules/cloudwatch/outputs.tf
 
 output "log_group_name" {
   description = "Log group for the Glue job"
-  value = aws_cloudwatch_log_group.glue.name
+  value       = aws_cloudwatch_log_group.glue.name
 }

@@ -6,12 +6,12 @@ modules/iam/variables.tf
 
 variable "name_prefix" {
   description = "Start of every resource name, e.g. supply-orders-dev"
-  type = string
+  type        = string
 }
 
 variable "raw_bucket_arn" {
   description = "ARN of the raw bucket"
-  type = string
+  type        = string
 }
 
 variable "staging_bucket_arn" {
@@ -21,15 +21,15 @@ variable "staging_bucket_arn" {
 
 variable "curated_bucket_arn" {
   description = "ARN of the curated bucket"
-  type = string
+  type        = string
 }
 
 variable "athena_results_bucket_arn" {
   description = "ARN of the Athena results bucket"
-  type = string
+  type        = string
 }
 
 variable "athena_workgroup_name" {
   description = "Name of the Athena workgroup"
-  type = string
+  type        = string
 }

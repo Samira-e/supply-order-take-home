@@ -34,11 +34,11 @@ resource "aws_glue_job" "raw_to_staging" {
     script_location = "s3://${var.raw_bucket_name}/scripts/raw_to_staging.py"
   }
 
-    default_arguments = {
-    "--source_path" = "s3://${var.raw_bucket_name}/data/"
-    "--target_path" = "s3://${var.staging_bucket_name}/"
-    "--enable-metrics" = "true"
+  default_arguments = {
+    "--source_path"                      = "s3://${var.raw_bucket_name}/data/"
+    "--target_path"                      = "s3://${var.staging_bucket_name}/"
+    "--enable-metrics"                   = "true"
     "--enable-continuous-cloudwatch-log" = "true"
-    "--continuous-log-logGroup"  = var.log_group_name
+    "--continuous-log-logGroup"          = var.log_group_name
   }
 }

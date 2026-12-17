@@ -27,5 +27,5 @@ variable "glue_role_arn" {
 }
 variable "log_group_name" {
   description = "CloudWatch log group for the job's logs"
-  type = string
+  type        = string
 }

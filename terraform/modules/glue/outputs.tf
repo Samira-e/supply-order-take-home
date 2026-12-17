@@ -15,5 +15,5 @@ output "crawler_name" {
 }
 output "job_name" {
   description = "Name of the Glue job"
-  value = aws_glue_job.raw_to_staging.name
+  value       = aws_glue_job.raw_to_staging.name
 }

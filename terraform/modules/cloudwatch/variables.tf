@@ -6,10 +6,10 @@ modules/cloudwatch/variables.tf
 
 variable "name_prefix" {
   description = "Start of every resource name, e.g. supply-orders-dev"
-  type= string
+  type        = string
 }
 
 variable "glue_job_name" {
   description = "Name of the Glue job to watch"
-  type= string
+  type        = string
 }
