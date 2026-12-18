@@ -1,8 +1,8 @@
--- Raw layer
--- Loads all 3 files exactly as they are in the source.
--- Note: DuckDB automatically detects the column types, which works for this clean data.
--- Note:with real-world files, I would add all_varchar = true to load
-
+/*  Raw layer
+    Loads all 3 files exactly as they are in the source.
+    Note: DuckDB automatically detects the column types, which works for this clean data.
+    Note:with real-world files, I would add all_varchar = true to load
+*/
 
 create or replace table raw_contractors as
 select * 

@@ -1,6 +1,3 @@
-.venv/
-dbt/target/
-dbt/logs/
 *.duckdb
 .terraform/
 *.tfstate*
