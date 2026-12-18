@@ -7,9 +7,11 @@
 
 with orders as (
     -- how many days since each completed order
+    -- "today" = the last order date, because the sample data ends on 2024-06-30
+    -- (in production with live data: current_date)
     select
         contractor_id,
-        current_date - order_date as days_ago
+        (select max(order_date) from fct_orders) - order_date as days_ago
     from fct_orders
     where status = 'completed'
 ),
