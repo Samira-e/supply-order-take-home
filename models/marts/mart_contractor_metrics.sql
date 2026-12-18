@@ -6,7 +6,7 @@ Mart: mart_contractor_metrics
         . Contractors with no orders show -> 0.
 
 Columns:
-    contractor_id            contractor account unique ID (primary key)
+    contractor_id            contractor account unique ID (unique key)
     contractor_name          company name
     region                   sales region
     plan_type                subscription plan: starter / professional / enterprise

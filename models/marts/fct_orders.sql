@@ -8,7 +8,7 @@ Mart: fct_orders
         3. Then check whether it matches the order's total_amount.
 
 Columns:
-    order_id           purchase order unique ID (primary key)
+    order_id           purchase order unique ID (unique key)
     contractor_id      contractor who placed the order (links to dim_contractors)
     ordered_at         date and time the order was created
     order_date         date the order was created
