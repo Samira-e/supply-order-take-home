@@ -7,7 +7,7 @@ Staging: order items
 Columns:
     item_id      line item unique ID
     order_id     order this line belongs to
-    product_id   prdered product
+    product_id   ordered product
     quantity     number of units
     unit_price   price per unit
     line_amount  quantity x unit_price

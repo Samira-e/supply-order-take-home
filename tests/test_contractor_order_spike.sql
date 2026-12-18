@@ -1,7 +1,6 @@
 /*
     Test: flag contractors with a sudden spike in order volume
-    Spike = a month with more than double the contractors
-    average  of orders per month.
+    Spike = a month with more than double the contractor's average number of orders per month.
     The query lists those contractor-months.
     Empty result = pass.
 */

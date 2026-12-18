@@ -2,8 +2,8 @@
 main.tf --> root
     Job: build the platform by calling one module for each part.
     Build order (dependencies first):
-        storage-S3 -> security (IAM) -> processing (Glue)
-        -> querying (Athena) -> serving (Redshift) -> monitoring (CloudWatch)
+      storage (S3) -> processing (Glue) -> querying (Athena)
+      -> serving (Redshift) -> access (IAM) -> monitoring (CloudWatch)
 */
 
 locals {
@@ -43,7 +43,7 @@ module "glue" {
   glue_role_arn       = module.iam.glue_role_arn
   log_group_name      = module.cloudwatch.log_group_name
 }
-# --------- Querying -> Athena for raw and stagig---------
+# --------- Querying -> Athena for raw and staging---------
 
 module "athena" {
   source              = "./modules/athena"

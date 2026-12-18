@@ -1,6 +1,6 @@
 /*
     Test: total_amount should equal the sum of the orders line items
-    The query lists orders where they don't match (rounding up to 0.01 is allowed).
+    The query lists orders where they don't match.
     Empty result = pass.
 */
 

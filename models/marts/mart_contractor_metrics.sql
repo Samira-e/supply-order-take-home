@@ -13,8 +13,7 @@ Columns:
     total_orders             number of completed orders
     total_spend              total_amount of all completed orders added together
     avg_order_value          total_spend / total_orders
-    active_months            number of months with at least one order
-    orders_per_active_month  total_orders / active_months (order frequency)
+    avg_days_between_orders  average days between completed orders (order frequency)
     first_order_date         date of the first completed order
     last_order_date          date of the most recent completed order
 */
